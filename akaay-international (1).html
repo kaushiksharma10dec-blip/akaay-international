@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akaay International — Corporate Courier &amp; Gifting, Andheri East</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;1,9..144,450;1,9..144,600&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wine:#2b0d15;
+    --wine-deep:#190609;
+    --wine-soft:#3a121a;
+    --wine-softer:#451720;
+    --wine-line:#54222b;
+    --brass:#c9a15a;
+    --brass-light:#eccf90;
+    --brass-dim:#8c6c3a;
+    --cream:#f3e6c9;
+    --cream-deep:#ddc79a;
+    --ivory:#f7eee0;
+    --ivory-dim:#cdb2a6;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--wine);
+    color:var(--ivory);
+    font-family:'Manrope', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{ background:var(--brass); color:var(--wine-deep); }
+
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    font-weight:450;
+    line-height:1.08;
+    color:var(--ivory);
+    letter-spacing:-0.01em;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; }
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:var(--brass);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px; height:1px;
+    background:var(--brass-dim);
+    display:inline-block;
+  }
+
+  .wrap{
+    max-width:1240px;
+    margin:0 auto;
+    padding:0 40px;
+    position:relative;
+  }
+
+  @media(prefers-reduced-motion: reduce){
+    *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important; }
+  }
+
+  .grain{
+    position:fixed; inset:0; pointer-events:none; z-index:999;
+    opacity:0.045; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- nav ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:200;
+    padding:24px 0;
+    transition:padding .4s ease, background .4s ease, border-color .4s ease;
+    border-bottom:1px solid transparent;
+  }
+  nav.scrolled{
+    padding:14px 0;
+    background:rgba(43,13,21,0.88);
+    backdrop-filter:blur(14px);
+    border-color:var(--wine-line);
+  }
+  nav .wrap{ display:flex; align-items:center; justify-content:space-between; }
+  .brand{
+    font-family:'Fraunces', serif;
+    font-size:19px;
+    letter-spacing:0.04em;
+    display:flex; align-items:baseline; gap:9px;
+  }
+  .brand .mark{
+    width:9px; height:9px;
+    border:1px solid var(--brass);
+    transform:rotate(45deg);
+    display:inline-block;
+  }
+  .brand small{
+    font-family:'JetBrains Mono', monospace;
+    font-size:9px; letter-spacing:0.2em; color:var(--brass-dim);
+    text-transform:uppercase;
+  }
+  .navlinks{ display:flex; gap:38px; align-items:center; }
+  .navlinks a{
+    font-size:13px; letter-spacing:0.03em; color:var(--ivory-dim);
+    position:relative; padding-bottom:4px;
+    transition:color .25s ease;
+  }
+  .navlinks a::after{
+    content:""; position:absolute; left:0; bottom:0; height:1px; width:0;
+    background:var(--brass); transition:width .3s ease;
+  }
+  .navlinks a:hover{ color:var(--ivory); }
+  .navlinks a:hover::after{ width:100%; }
+
+  .btn{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px; letter-spacing:0.14em; text-transform:uppercase;
+    padding:13px 24px;
+    border:1px solid var(--brass);
+    color:var(--brass-light);
+    background:transparent;
+    cursor:pointer;
+    transition:background .3s ease, color .3s ease, transform .2s ease;
+    display:inline-block;
+    white-space:nowrap;
+    position:relative;
+    overflow:hidden;
+  }
+  .btn::before{
+    content:""; position:absolute; top:0; left:-60%; width:35%; height:100%;
+    background:linear-gradient(120deg, transparent, rgba(255,255,255,0.4), transparent);
+    transform:skewX(-20deg); transition:left .55s ease;
+  }
+  .btn:hover::before{ left:130%; }
+  .btn:hover{ background:var(--brass); color:var(--wine-deep); transform:translateY(-1px); }
+  .btn.solid{ background:var(--brass); color:var(--wine-deep); }
+  .btn.solid:hover{ background:var(--brass-light); }
+  .btn.ghost{ border-color:var(--wine-line); color:var(--ivory-dim); }
+  .btn.ghost:hover{ background:var(--wine-soft); color:var(--ivory); border-color:var(--ivory-dim); }
+
+  /* ---------- hero ---------- */
+  header.hero{
+    min-height:100vh;
+    display:flex; align-items:center;
+    position:relative;
+    padding:150px 0 80px;
+    overflow:hidden;
+    background:
+      repeating-linear-gradient(45deg, rgba(201,161,90,0.05) 0 1px, transparent 1px 46px),
+      repeating-linear-gradient(-45deg, rgba(201,161,90,0.05) 0 1px, transparent 1px 46px),
+      radial-gradient(ellipse 900px 500px at 78% 15%, rgba(0,0,0,0.4), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 8% 95%, rgba(201,161,90,0.12), transparent 60%),
+      var(--wine);
+  }
+  .hero-watermark{
+    position:absolute; left:-30px; top:-70px;
+    font-family:'Fraunces', serif; font-style:italic; font-weight:600;
+    font-size:520px; line-height:1; color:transparent;
+    -webkit-text-stroke:1px rgba(201,161,90,0.10);
+    z-index:0; pointer-events:none; user-select:none;
+  }
+  .hero .wrap{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:40px;
+    align-items:center;
+    z-index:1;
+  }
+  .hero-copy .eyebrow{ margin-bottom:26px; }
+  .hero-copy h1{
+    font-size:clamp(38px, 4.6vw, 64px);
+    max-width:620px;
+  }
+  .hero-copy h1 em{
+    font-style:italic; color:var(--brass-light); font-weight:450;
+  }
+  .hero-copy p.lede{
+    margin-top:24px;
+    font-size:16.5px;
+    color:var(--ivory-dim);
+    max-width:460px;
+  }
+  .hero-actions{ display:flex; gap:16px; margin-top:40px; align-items:center; flex-wrap:wrap; }
+  .hero-note{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px; color:var(--ivory-dim); letter-spacing:0.05em;
+  }
+
+  /* ---------- 3D box ---------- */
+  .box-stage{
+    position:relative;
+    height:520px;
+  }
+  .box-stage .drag-hint{
+    position:absolute; bottom:6px; left:50%; transform:translateX(-50%);
+    font-family:'JetBrains Mono', monospace; font-size:10px; letter-spacing:0.16em;
+    color:var(--ivory-dim); text-transform:uppercase; opacity:0.7;
+    z-index:3;
+  }
+  .stage-glow{
+    position:absolute; top:36%; left:50%; transform:translate(-50%,-50%);
+    width:420px; height:420px; border-radius:50%;
+    background:radial-gradient(circle, rgba(201,161,90,0.16), transparent 68%);
+    pointer-events:none;
+  }
+  .box-scene{
+    position:absolute; top:36%; left:50%; transform:translate(-50%,-50%);
+    width:230px; height:230px; perspective:1500px; z-index:2;
+    cursor:grab;
+  }
+  .box-scene.dragging{ cursor:grabbing; }
+  .box-reflection-scene{
+    position:absolute; top:63%; left:50%; transform:translate(-50%,-50%) scaleY(-1);
+    width:230px; height:230px; perspective:1500px; z-index:1;
+    opacity:0.35; filter:blur(0.6px);
+    -webkit-mask-image:linear-gradient(to bottom, rgba(0,0,0,0.55), transparent 72%);
+    mask-image:linear-gradient(to bottom, rgba(0,0,0,0.55), transparent 72%);
+    pointer-events:none;
+  }
+  .box-shadow-el{
+    position:absolute; top:56%; left:50%; transform:translate(-50%,-50%);
+    width:210px; height:26px;
+    background:radial-gradient(ellipse at center, rgba(0,0,0,0.55), transparent 75%);
+    filter:blur(3px);
+    z-index:0;
+  }
+  .gift-box{
+    width:230px; height:230px;
+    position:absolute; top:0; left:0;
+    transform-style:preserve-3d;
+    transform:rotateX(-22deg) rotateY(38deg);
+  }
+  .face{
+    position:absolute;
+    width:230px; height:230px;
+    box-shadow: inset 0 0 26px rgba(0,0,0,0.12), inset 0 0 0 1px rgba(0,0,0,0.06);
+  }
+  .face.front{ transform:translateZ(115px); background:linear-gradient(160deg, var(--cream) 0%, #e2cc9c 100%); }
+  .face.back{ transform:translateZ(-115px) rotateY(180deg); background:linear-gradient(160deg, #c7b088, #a58d5f); }
+  .face.right{ transform:rotateY(90deg) translateZ(115px); background:linear-gradient(160deg, #d6c194, #b79f6f); }
+  .face.left{ transform:rotateY(-90deg) translateZ(115px); background:linear-gradient(160deg, #ecdcb5, #d7c090); }
+  .face.top{ transform:rotateX(90deg) translateZ(115px); background:linear-gradient(135deg, #fbf4e2, #eeddb4); }
+  .face.bottom{ transform:rotateX(-90deg) translateZ(115px); background:linear-gradient(160deg, #a68e60, #8a7550); }
+
+  .ribbon-v, .ribbon-h{
+    position:absolute; overflow:hidden;
+    background:linear-gradient(90deg, #4a0f1a, #6f1c2b 45%, #4a0f1a);
+    box-shadow:0 0 10px rgba(0,0,0,0.2), inset 0 0 8px rgba(0,0,0,0.25);
+  }
+  .ribbon-v{ width:32px; height:100%; left:50%; top:0; transform:translateX(-50%); }
+  .ribbon-h{ height:32px; width:100%; top:50%; left:0; transform:translateY(-50%); }
+  .ribbon-v::after, .ribbon-h::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.4) 48%, transparent 62%);
+    mix-blend-mode:overlay;
+  }
+  .face.right .ribbon-v, .face.back .ribbon-v, .face.back .ribbon-h{
+    background:linear-gradient(90deg, #3c0c15, #5c1622 45%, #3c0c15);
+  }
+
+  .ribbon-tail{
+    position:absolute; top:-24px; width:20px; height:42px;
+    background:linear-gradient(180deg, #5c1622, #3c0c15);
+    clip-path:polygon(0 0,100% 0,100% 78%,50% 100%,0 78%);
+    box-shadow:0 4px 8px rgba(0,0,0,0.3);
+  }
+  .ribbon-tail.left{ left:calc(50% - 24px); transform:rotate(-10deg); }
+  .ribbon-tail.right{ left:calc(50% + 4px); transform:rotate(10deg); }
+
+  .seal{
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    width:60px; height:60px;
+    border-radius:46% 54% 52% 48%/52% 48% 54% 46%;
+    background:
+      radial-gradient(circle at 32% 26%, rgba(255,244,214,0.85), transparent 42%),
+      radial-gradient(circle at 68% 74%, rgba(0,0,0,0.28), transparent 55%),
+      radial-gradient(circle at 50% 50%, var(--brass-light), var(--brass) 55%, var(--brass-dim) 100%);
+    box-shadow:
+      inset 0 2px 4px rgba(255,255,255,0.3),
+      inset 0 -3px 5px rgba(0,0,0,0.4),
+      0 6px 14px rgba(0,0,0,0.5);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces', serif; font-size:22px; color:var(--wine-deep); font-weight:600;
+  }
+
+  .gift-tag{
+    position:absolute; top:-6px; right:16px;
+    width:34px; height:20px;
+    background:linear-gradient(160deg,#f6ecd8,#e2cfa8);
+    border:1px solid rgba(74,15,26,0.35);
+    transform:rotate(9deg);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono', monospace; font-size:5.5px; letter-spacing:0.04em; color:var(--wine-deep);
+    box-shadow:0 3px 6px rgba(0,0,0,0.35);
+  }
+  .gift-tag::before{
+    content:""; position:absolute; left:7px; top:-9px; width:1px; height:10px;
+    background:rgba(74,15,26,0.5);
+  }
+  .gift-tag::after{
+    content:""; position:absolute; left:3px; top:2px; width:5px; height:5px;
+    border:1px solid rgba(74,15,26,0.4); border-radius:50%;
+  }
+
+  /* ---------- stat strip ---------- */
+  .stats{
+    border-top:1px solid var(--wine-line);
+    border-bottom:1px solid var(--wine-line);
+    padding:36px 0;
+  }
+  .stats .wrap{
+    display:grid; grid-template-columns:repeat(4,1fr);
+    gap:20px;
+  }
+  .stat{ text-align:left; }
+  .stat:not(:first-child){ border-left:1px solid var(--wine-line); padding-left:24px; }
+  .stat .num{
+    font-family:'Fraunces', serif; font-size:34px; color:var(--brass-light);
+    display:block;
+  }
+  .stat .lbl{
+    font-family:'JetBrains Mono', monospace; font-size:10.5px;
+    letter-spacing:0.1em; text-transform:uppercase; color:var(--ivory-dim);
+    margin-top:6px; display:block;
+  }
+
+  /* ---------- section shared ---------- */
+  section{ padding:130px 0; position:relative; }
+  .section-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    margin-bottom:64px; gap:40px; flex-wrap:wrap;
+  }
+  .section-head h2{ font-size:clamp(30px,3.4vw,44px); max-width:560px; margin-top:18px; }
+  .section-head p{ max-width:340px; color:var(--ivory-dim); font-size:14.5px; padding-bottom:6px; }
+
+  .reveal{ opacity:0; transform:translateY(26px); transition:opacity .8s ease, transform .8s ease; }
+  .reveal.in-view{ opacity:1; transform:translateY(0); }
+
+  /* ---------- services ---------- */
+  .services{ background:var(--wine-soft); }
+  .service-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+    background:var(--wine-line);
+    border:1px solid var(--wine-line);
+  }
+  .service-card{
+    background:var(--wine-soft);
+    padding:44px 36px 40px;
+    transition:background .35s ease;
+  }
+  .service-card:hover{ background:var(--wine-softer); }
+  .service-icon{ width:46px; height:46px; margin-bottom:32px; position:relative; }
+  .service-card h3{ font-size:22px; margin-bottom:14px; }
+  .service-card p{ color:var(--ivory-dim); font-size:14.5px; margin-bottom:20px; }
+  .service-card ul{ list-style:none; }
+  .service-card li{
+    font-size:13px; color:var(--ivory-dim); padding-left:16px; position:relative; margin-bottom:8px;
+  }
+  .service-card li::before{
+    content:""; position:absolute; left:0; top:8px; width:6px; height:1px; background:var(--brass);
+  }
+  .service-icon svg{ width:100%; height:100%; stroke:var(--brass); fill:none; stroke-width:1.1; }
+
+  /* ---------- process ---------- */
+  .process-list{ display:flex; flex-direction:column; }
+  .process-row{
+    display:grid; grid-template-columns:90px 1fr 1.3fr;
+    gap:32px; align-items:start;
+    padding:36px 0;
+    border-top:1px solid var(--wine-line);
+  }
+  .process-row:last-child{ border-bottom:1px solid var(--wine-line); }
+  .process-row .idx{
+    font-family:'JetBrains Mono', monospace; font-size:13px; color:var(--brass-dim); letter-spacing:0.08em;
+    padding-top:6px;
+  }
+  .process-row h3{ font-size:24px; }
+  .process-row p{ color:var(--ivory-dim); font-size:14.5px; max-width:480px; padding-top:6px; }
+
+  /* ---------- gifting showcase ---------- */
+  .gifting{ background:var(--wine-soft); }
+  .gift-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:22px; margin-top:60px; }
+  .gift-card{
+    aspect-ratio:3/4;
+    position:relative;
+    border:1px solid var(--wine-line);
+    overflow:hidden;
+    display:flex; align-items:flex-end;
+    padding:20px;
+  }
+  .gift-card .swatch{ position:absolute; inset:0; z-index:0; }
+  .gift-card .info{ position:relative; z-index:2; }
+  .gift-card .info .tag{
+    font-family:'JetBrains Mono', monospace; font-size:10px; letter-spacing:0.14em;
+    text-transform:uppercase; color:var(--ivory-dim); display:block; margin-bottom:6px;
+  }
+  .gift-card .info h4{ font-size:18px; color:var(--ivory); }
+  .gift-card::after{
+    content:""; position:absolute; inset:0; z-index:1;
+    background:linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.7) 100%);
+  }
+  .swatch.s1{ background:linear-gradient(150deg,#6b1a29,#330b13); }
+  .swatch.s2{ background:linear-gradient(150deg,#2c2620,#171310); }
+  .swatch.s3{ background:linear-gradient(150deg,#c9a15a,#8a6c3a); }
+  .swatch.s4{ background:linear-gradient(150deg,#e9dab8,#c7b184); }
+  .swatch::before{
+    content:""; position:absolute; inset:0;
+    background-image:repeating-linear-gradient(115deg, rgba(255,255,255,0.06) 0 2px, transparent 2px 26px);
+  }
+
+  /* ---------- reach section ---------- */
+  .reach{ display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+  .reach-visual{
+    position:relative; height:380px;
+    border:1px solid var(--wine-line);
+    background:radial-gradient(circle at 30% 55%, rgba(201,161,90,0.14), transparent 55%), var(--wine-soft);
+  }
+  .reach-visual svg{ width:100%; height:100%; }
+  .reach-copy p{ color:var(--ivory-dim); margin:22px 0 30px; max-width:440px; }
+  .reach-list{ list-style:none; display:flex; flex-direction:column; gap:14px; }
+  .reach-list li{
+    display:flex; justify-content:space-between; border-bottom:1px dashed var(--wine-line); padding-bottom:12px;
+    font-size:14px; color:var(--ivory-dim);
+  }
+  .reach-list li span:last-child{ color:var(--brass-light); font-family:'JetBrains Mono', monospace; font-size:13px; }
+
+  /* ---------- testimonials ---------- */
+  .testimonials{ background:var(--wine-soft); }
+  .t-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--wine-line); border:1px solid var(--wine-line); margin-top:60px; }
+  .t-card{ background:var(--wine-soft); padding:40px 32px; display:flex; flex-direction:column; justify-content:space-between; min-height:260px; }
+  .t-card p.quote{ font-family:'Fraunces', serif; font-style:italic; font-size:18px; color:var(--ivory); line-height:1.5; }
+  .t-card .who{ margin-top:26px; }
+  .t-card .who .name{ font-size:13px; color:var(--brass-light); letter-spacing:0.02em; }
+  .t-card .who .role{ font-family:'JetBrains Mono', monospace; font-size:10.5px; color:var(--ivory-dim); text-transform:uppercase; letter-spacing:0.08em; margin-top:3px; }
+
+  /* ---------- contact ---------- */
+  .contact-grid{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:70px; }
+  .contact-info h2{ font-size:clamp(30px,3.4vw,44px); margin-bottom:20px; }
+  .contact-info p{ color:var(--ivory-dim); max-width:420px; margin-bottom:36px; }
+  .contact-detail{ margin-bottom:22px; }
+  .contact-detail .lbl{ font-family:'JetBrains Mono', monospace; font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; color:var(--brass-dim); margin-bottom:6px; display:block; }
+  .contact-detail .val{ font-size:15px; color:var(--ivory); }
+
+  form{ display:flex; flex-direction:column; gap:22px; }
+  .form-row{ display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+  .field{ display:flex; flex-direction:column; gap:8px; }
+  .field label{
+    font-family:'JetBrains Mono', monospace; font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--ivory-dim);
+  }
+  .field input, .field select, .field textarea{
+    background:transparent;
+    border:1px solid var(--wine-line);
+    color:var(--ivory);
+    padding:13px 14px;
+    font-family:'Manrope', sans-serif;
+    font-size:14px;
+    outline:none;
+    transition:border-color .25s ease, background .25s ease;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    border-color:var(--brass);
+    background:rgba(201,161,90,0.05);
+  }
+  .field textarea{ resize:vertical; min-height:100px; }
+  .field select{ appearance:none; }
+  .field select option{ background:var(--wine-soft); color:var(--ivory); }
+  .form-foot{ display:flex; align-items:center; gap:18px; margin-top:6px; }
+  .form-msg{ font-family:'JetBrains Mono', monospace; font-size:11.5px; color:var(--brass-light); opacity:0; transition:opacity .3s ease; }
+  .form-msg.show{ opacity:1; }
+
+  /* ---------- footer ---------- */
+  footer{ border-top:1px solid var(--wine-line); padding:70px 0 34px; }
+  .footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; margin-bottom:60px; }
+  .footer-brand p{ color:var(--ivory-dim); font-size:13.5px; margin-top:16px; max-width:280px; }
+  .footer-col h5{
+    font-family:'JetBrains Mono', monospace; font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--brass-dim); margin-bottom:18px;
+  }
+  .footer-col a{ display:block; font-size:13.5px; color:var(--ivory-dim); margin-bottom:11px; transition:color .2s ease; }
+  .footer-col a:hover{ color:var(--brass-light); }
+  .footer-bottom{
+    display:flex; justify-content:space-between; align-items:center;
+    border-top:1px solid var(--wine-line); padding-top:26px;
+    font-family:'JetBrains Mono', monospace; font-size:10.5px; color:var(--ivory-dim); letter-spacing:0.04em;
+  }
+
+  /* ---------- responsive ---------- */
+  @media(max-width:980px){
+    .hero .wrap{ grid-template-columns:1fr; }
+    .box-stage{ order:-1; height:380px; }
+    .navlinks{ display:none; }
+    .stats .wrap{ grid-template-columns:repeat(2,1fr); row-gap:26px; }
+    .stat:nth-child(3){ border-left:none; }
+    .service-grid{ grid-template-columns:1fr; }
+    .process-row{ grid-template-columns:1fr; gap:10px; }
+    .gift-grid{ grid-template-columns:repeat(2,1fr); }
+    .reach{ grid-template-columns:1fr; }
+    .t-grid{ grid-template-columns:1fr; }
+    .contact-grid{ grid-template-columns:1fr; gap:40px; }
+    .form-row{ grid-template-columns:1fr; }
+    .footer-grid{ grid-template-columns:1fr 1fr; }
+    section{ padding:90px 0; }
+    .wrap{ padding:0 24px; }
+    .hero-watermark{ font-size:280px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<nav id="nav">
+  <div class="wrap">
+    <div class="brand"><span class="mark"></span>AKAAY <small>International</small></div>
+    <div class="navlinks">
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#gifting">Gifting</a>
+      <a href="#clients">Clients</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="btn">Request a Quote</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-watermark">A</div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <div class="eyebrow">Andheri East · Est. 2014 · Corporate Courier</div>
+      <h1>Corporate shipping,<br>handled like <em>a gift</em>.</h1>
+      <p class="lede">Akaay International moves documents, dispatches, and corporate gifting for Mumbai's leading companies — curated, packaged, sealed, and delivered with the care of a personal courier.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn solid">Request a Quote</a>
+        <a href="#process" class="btn ghost">See how it works</a>
+      </div>
+      <p class="hero-note" style="margin-top:34px;">Trusted by 120+ corporates across Andheri, BKC &amp; Powai</p>
+    </div>
+    <div class="box-stage" id="boxStage">
+      <div class="stage-glow"></div>
+      <div class="box-shadow-el"></div>
+      <div class="box-reflection-scene">
+        <div class="gift-box" id="giftBoxReflection">
+          <div class="face front"><div class="ribbon-v"></div><div class="ribbon-h"></div><div class="seal">A</div><div class="ribbon-tail left"></div><div class="ribbon-tail right"></div><div class="gift-tag">AKAAY</div></div>
+          <div class="face back"><div class="ribbon-v"></div><div class="ribbon-h"></div></div>
+          <div class="face right"><div class="ribbon-v"></div></div>
+          <div class="face left"><div class="ribbon-v"></div></div>
+          <div class="face top"><div class="ribbon-v"></div><div class="ribbon-h"></div></div>
+          <div class="face bottom"></div>
+        </div>
+      </div>
+      <div class="box-scene" id="boxScene">
+        <div class="gift-box" id="giftBox">
+          <div class="face front"><div class="ribbon-v"></div><div class="ribbon-h"></div><div class="seal">A</div><div class="ribbon-tail left"></div><div class="ribbon-tail right"></div><div class="gift-tag">AKAAY</div></div>
+          <div class="face back"><div class="ribbon-v"></div><div class="ribbon-h"></div></div>
+          <div class="face right"><div class="ribbon-v"></div></div>
+          <div class="face left"><div class="ribbon-v"></div></div>
+          <div class="face top"><div class="ribbon-v"></div><div class="ribbon-h"></div></div>
+          <div class="face bottom"></div>
+        </div>
+      </div>
+      <div class="drag-hint">— drag to turn —</div>
+    </div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat">
+      <span class="num">120+</span>
+      <span class="lbl">Corporate Clients</span>
+    </div>
+    <div class="stat">
+      <span class="num">42</span>
+      <span class="lbl">Cities Served</span>
+    </div>
+    <div class="stat">
+      <span class="num">99.4%</span>
+      <span class="lbl">On-Time Delivery</span>
+    </div>
+    <div class="stat">
+      <span class="num">2014</span>
+      <span class="lbl">Operating Since</span>
+    </div>
+  </div>
+</div>
+
+<section id="services" class="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">What We Do</div>
+        <h2>Three disciplines, one dispatch desk.</h2>
+      </div>
+      <p>From board-room documents to festive hampers — one Mumbai-based team handles logistics and presentation as a single craft.</p>
+    </div>
+  </div>
+  <div class="wrap" style="padding:0;">
+    <div class="service-grid reveal">
+      <div class="service-card">
+        <div class="service-icon"><svg viewBox="0 0 48 48"><rect x="6" y="14" width="36" height="24" rx="1"/><path d="M6 18 L24 28 L42 18"/><path d="M6 14 L24 24 L42 14"/></svg></div>
+        <h3>Corporate Logistics</h3>
+        <p>Scheduled dispatches, bulk consignments and inter-office transfers, run by a dedicated account manager.</p>
+        <ul>
+          <li>Same-day intra-city dispatch</li>
+          <li>Pan-India documentation transfer</li>
+          <li>Dedicated account manager</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg viewBox="0 0 48 48"><rect x="8" y="18" width="32" height="24"/><path d="M8 18 L24 6 L40 18"/><circle cx="24" cy="24" r="4"/></svg></div>
+        <h3>Gifting &amp; Packaging</h3>
+        <p>An in-house packaging studio that wraps, boxes and wax-seals every hamper, onboarding kit and client gift.</p>
+        <ul>
+          <li>Custom hampers &amp; onboarding kits</li>
+          <li>Wax-seal finishing</li>
+          <li>Handwritten note inserts</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg viewBox="0 0 48 48"><path d="M24 4 L24 44 M6 24 L42 24"/><circle cx="24" cy="24" r="17"/></svg></div>
+        <h3>White-Glove Delivery</h3>
+        <p>Time-slotted handoffs with signature confirmation for fragile, confidential or high-value shipments.</p>
+        <ul>
+          <li>Signed proof of delivery</li>
+          <li>Live tracking link</li>
+          <li>Fragile &amp; high-value handling</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">The Akaay Way</div>
+        <h2>From brief to doorstep, in four moves.</h2>
+      </div>
+      <p>The same sequence, whether it's a single hamper or four hundred client parcels.</p>
+    </div>
+    <div class="process-list reveal">
+      <div class="process-row">
+        <div class="idx">01</div>
+        <h3>Brief Us</h3>
+        <p>Tell us what's being sent, to whom, and by when — over call, email or our order desk.</p>
+      </div>
+      <div class="process-row">
+        <div class="idx">02</div>
+        <h3>We Curate &amp; Pack</h3>
+        <p>Our Andheri East packaging studio wraps, boxes and finishes each piece to match your brand and occasion.</p>
+      </div>
+      <div class="process-row">
+        <div class="idx">03</div>
+        <h3>Sealed &amp; Dispatched</h3>
+        <p>Every parcel leaves with a wax-stamped seal, a tracking code, and a route plan built for the deadline.</p>
+      </div>
+      <div class="process-row">
+        <div class="idx">04</div>
+        <h3>Delivered, On Time</h3>
+        <p>White-glove handoff with signed proof of delivery, shared straight back to your team.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gifting" class="gifting">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Gifting, Elevated</div>
+        <h2>Packaging built for the moment it represents.</h2>
+      </div>
+      <p>Seasonal collections and bespoke finishes, all produced in-house before a parcel ever leaves our studio.</p>
+    </div>
+    <div class="gift-grid reveal">
+      <div class="gift-card">
+        <div class="swatch s1"></div>
+        <div class="info"><span class="tag">Festive</span><h4>Diwali Hampers</h4></div>
+      </div>
+      <div class="gift-card">
+        <div class="swatch s2"></div>
+        <div class="info"><span class="tag">Onboarding</span><h4>New-Hire Kits</h4></div>
+      </div>
+      <div class="gift-card">
+        <div class="swatch s3"></div>
+        <div class="info"><span class="tag">Milestone</span><h4>Client Anniversary</h4></div>
+      </div>
+      <div class="gift-card">
+        <div class="swatch s4"></div>
+        <div class="info"><span class="tag">Year-End</span><h4>Leadership Gifting</h4></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="clients-reach">
+  <div class="wrap reach">
+    <div class="reach-visual reveal">
+      <svg viewBox="0 0 400 380">
+        <circle cx="130" cy="170" r="5" fill="#eccf90"/>
+        <text x="142" y="165" fill="#cdb2a6" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1">ANDHERI EAST · MIDC</text>
+        <g stroke="#8c6c3a" stroke-width="1" stroke-dasharray="2 4" fill="none" opacity="0.8">
+          <path d="M130 170 L260 90"/>
+          <path d="M130 170 L300 200"/>
+          <path d="M130 170 L230 300"/>
+          <path d="M130 170 L60 110"/>
+          <path d="M130 170 L100 260"/>
+        </g>
+        <g fill="#c9a15a">
+          <circle cx="260" cy="90" r="2.6"/>
+          <circle cx="300" cy="200" r="2.6"/>
+          <circle cx="230" cy="300" r="2.6"/>
+          <circle cx="60" cy="110" r="2.6"/>
+          <circle cx="100" cy="260" r="2.6"/>
+        </g>
+        <text x="70" y="270" fill="#cdb2a6" font-family="JetBrains Mono, monospace" font-size="9">CSMIA AIRPORT</text>
+        <circle cx="130" cy="170" r="14" fill="none" stroke="#c9a15a" stroke-width="1" opacity="0.5"/>
+        <circle cx="130" cy="170" r="24" fill="none" stroke="#c9a15a" stroke-width="1" opacity="0.25"/>
+      </svg>
+    </div>
+    <div class="reach-copy reveal">
+      <div class="eyebrow">From Andheri East, For Everywhere</div>
+      <h2 style="font-size:clamp(28px,3.2vw,40px); margin-top:18px;">Based in MIDC. Reaching wherever your business does.</h2>
+      <p>Our studio and dispatch desk sit in MIDC, Andheri East, near Akruti Star — minutes from Mumbai's domestic and international airport, and well connected to BKC, Powai and the western suburbs for same-day pickup.</p>
+      <ul class="reach-list">
+        <li><span>Intra-city, Mumbai</span><span>Same day</span></li>
+        <li><span>Metro cities, Pan-India</span><span>24–48 hrs</span></li>
+        <li><span>Rest of India</span><span>2–4 days</span></li>
+        <li><span>Select international corridors</span><span>On request</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="clients" class="testimonials">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Client Notes</div>
+        <h2>What the desk on the other end says.</h2>
+      </div>
+    </div>
+    <div class="t-grid reveal">
+      <div class="t-card">
+        <p class="quote">"Our year-end hampers arrived a day early, wax seal and all. Nobody on the client side believed a courier company packed them."</p>
+        <div class="who"><div class="name">Meridian Capital</div><div class="role">Operations Lead</div></div>
+      </div>
+      <div class="t-card">
+        <p class="quote">"We moved our onboarding kits to Akaay two years ago. Fewer damaged boxes, and the tracking link actually gets used by our HR team."</p>
+        <div class="who"><div class="name">Solara Textiles</div><div class="role">HR Director</div></div>
+      </div>
+      <div class="t-card">
+        <p class="quote">"They treat a same-day legal dispatch and a festive hamper with the same seriousness. That consistency is why we stayed."</p>
+        <div class="who"><div class="name">Harborline Logistics Pvt. Ltd.</div><div class="role">Admin Head</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact-grid">
+    <div class="contact-info reveal">
+      <div class="eyebrow">Get In Touch</div>
+      <h2>Request a quote.</h2>
+      <p>Tell us about the shipment or gifting brief — our desk replies within one business day with a quote and timeline.</p>
+      <div class="contact-detail">
+        <span class="lbl">Studio &amp; Dispatch Desk</span>
+        <span class="val">Near Akruti Star, MIDC, Andheri East, Mumbai 400093</span>
+      </div>
+      <div class="contact-detail">
+        <span class="lbl">Phone</span>
+        <span class="val">+91 22 4012 8890</span>
+      </div>
+      <div class="contact-detail">
+        <span class="lbl">Email</span>
+        <span class="val">orders@akaayinternational.com</span>
+      </div>
+      <div class="contact-detail">
+        <span class="lbl">Desk Hours</span>
+        <span class="val">Mon – Sat, 9:30 AM – 8:00 PM IST</span>
+      </div>
+    </div>
+    <form id="quoteForm" class="reveal">
+      <div class="form-row">
+        <div class="field">
+          <label for="company">Company Name</label>
+          <input id="company" type="text" placeholder="Meridian Capital" required>
+        </div>
+        <div class="field">
+          <label for="person">Contact Person</label>
+          <input id="person" type="text" placeholder="Your name" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="you@company.com" required>
+        </div>
+        <div class="field">
+          <label for="type">Shipment Type</label>
+          <select id="type">
+            <option>Corporate Logistics</option>
+            <option>Gifting &amp; Packaging</option>
+            <option>White-Glove Delivery</option>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="message">Tell us about the brief</label>
+        <textarea id="message" placeholder="Volume, destination, deadline, and any packaging notes..."></textarea>
+      </div>
+      <div class="form-foot">
+        <button type="submit" class="btn solid">Submit Request</button>
+        <span class="form-msg" id="formMsg">Request received — our desk will reply within one business day.</span>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand"><span class="mark"></span>AKAAY <small>International</small></div>
+        <p>A Mumbai-based corporate courier and gifting studio — logistics and presentation, handled as one craft.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#gifting">Gifting</a>
+        <a href="#clients">Clients</a>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <a href="#services">Corporate Logistics</a>
+        <a href="#gifting">Gifting &amp; Packaging</a>
+        <a href="#services">White-Glove Delivery</a>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <a href="#contact">Request a Quote</a>
+        <a href="mailto:orders@akaayinternational.com">orders@akaayinternational.com</a>
+        <a href="tel:+912240128890">+91 22 4012 8890</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Akaay International, Mumbai. All rights reserved.</span>
+      <span>Designed &amp; packed in Andheri East</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in-view'); });
+  }, { threshold: 0.14 });
+  revealEls.forEach(el => io.observe(el));
+
+  const box = document.getElementById('giftBox');
+  const boxReflection = document.getElementById('giftBoxReflection');
+  const scene = document.getElementById('boxScene');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let rotX = -22, rotY = 38;
+  let velY = 0;
+  let isDragging = false;
+  let lastX = 0, lastY = 0;
+  let autoRotate = !reduceMotion;
+
+  function applyRotation(){
+    const t = 'rotateX(' + rotX + 'deg) rotateY(' + rotY + 'deg)';
+    box.style.transform = t;
+    boxReflection.style.transform = t;
+  }
+
+  function startDrag(x, y){
+    isDragging = true;
+    autoRotate = false;
+    velY = 0;
+    lastX = x; lastY = y;
+    scene.classList.add('dragging');
+  }
+  function moveDrag(x, y){
+    if(!isDragging) return;
+    const dx = x - lastX;
+    const dy = y - lastY;
+    const stepY = dx * 0.4;
+    rotY += stepY;
+    rotX -= dy * 0.4;
+    rotX = Math.max(-65, Math.min(15, rotX));
+    velY = stepY;
+    lastX = x; lastY = y;
+    applyRotation();
+  }
+  function endDrag(){
+    isDragging = false;
+    scene.classList.remove('dragging');
+  }
+
+  scene.addEventListener('mousedown', e => startDrag(e.clientX, e.clientY));
+  window.addEventListener('mousemove', e => moveDrag(e.clientX, e.clientY));
+  window.addEventListener('mouseup', endDrag);
+
+  scene.addEventListener('touchstart', e => {
+    const t = e.touches[0]; startDrag(t.clientX, t.clientY);
+  }, { passive:true });
+  scene.addEventListener('touchmove', e => {
+    const t = e.touches[0]; moveDrag(t.clientX, t.clientY);
+  }, { passive:true });
+  scene.addEventListener('touchend', endDrag);
+
+  function frameLoop(){
+    if(!isDragging){
+      if(Math.abs(velY) > 0.015){
+        rotY += velY;
+        velY *= 0.94;
+        applyRotation();
+      } else if(autoRotate){
+        rotY += 0.05;
+        applyRotation();
+      } else if(!autoRotate){
+        autoRotate = true;
+      }
+    }
+    requestAnimationFrame(frameLoop);
+  }
+  applyRotation();
+  if(!reduceMotion) requestAnimationFrame(frameLoop);
+
+  const form = document.getElementById('quoteForm');
+  const msg = document.getElementById('formMsg');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    msg.classList.add('show');
+    form.reset();
+    setTimeout(() => msg.classList.remove('show'), 6000);
+  });
+</script>
+
+</body>
+</html>
